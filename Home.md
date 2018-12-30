@@ -50,9 +50,9 @@ DEBIAN_FRONTEND=dialog allows you to make the shell to respond to control charac
 
 ### psql
 
-you could install postgreSQL in host computer, and run psql with appropriate host (either localhost, or docker assigned machine ip) and port (5432).  username is docker, password in docker.  database is either gis or finn (**[TODO]** be sure)
+you could install postgreSQL in host computer, and run psql with appropriate host (either localhost, or docker assigned machine ip) and port (5432).  username is docker, password is docker.  database is finn.
 
-Alternatively, start bash and then use psql in the docker container
+Alternatively, start bash and then use psql in the docker container.  `psql -U docker -W -d finn -h localhost -p 5432` 
 
 ### QGIS (or ArcMap)
 
