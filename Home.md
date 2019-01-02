@@ -2,9 +2,9 @@ Welcome to the finn_preproc wiki!
 
 I am dumping here whatever note for using docker.
 
-## docker run and docker exec
+# docker run and docker exec
 
-### docker concepts
+## docker concepts
 
 User may want to spend half an hour or so to familiarize yourself with docker design.  I suggest getting started page of docker website ( **[TODO]** link here ).  Here is what I think bare minimum things users would like to know.
 
@@ -20,6 +20,8 @@ run to create container, you can start/stop.  use exec to interact with it.  del
 * Kitematic GUI tool  
 Nice, kind of intuitive version of `docker ps`, `docker inspect`, but not sure if they are as powerful. **[TODO]** 
 
+## Storage
+See wikipage specific to [[how to manage storage|Docker-volume-to-store-postgreSQL-database]] as well.
 ### -v (--volume) option
 
 -v option allows docker to use a directory in host machine as if it was part of docker container.  At this point, finn preprocessor uses --volume option to access code to run finn, and you cannot work around it (run preprocessor without -v working) for now.  This I found tricky to get it right, at least on Windows.  
