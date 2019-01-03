@@ -35,9 +35,30 @@ I will test if this named volume expand as needed, and if not I will create mach
 
 Will read [this stackoverflow question](https://stackoverflow.com/questions/33933107/change-docker-machine-location-windows)
 
+### Oracle VM
+
+I haven't done systematic test, but it is very likely that both of bind mounts and named volumes is subject to the size of docker-machine's storage.  By default, I am getting ~20GB size for the virtual disk mounted as / in docker container.  To increase this, you have to create docker machine.  In my case, I want to use D: drive (it will default to C:\User\_username_\.docker ).  What I guess makes the most sense is to follow these steps:
+
+1. Change User's environment value as follows:  
+<pre>
+MACHINE_STORAGE_PATH    D:\Data\.docker
+DOCKER_CERT_PATH        D:\Data\.docker\machine\machines\default
+</pre>
+You use Windows control panel, system advanced setting something like that...
+
+2. Create new default machine, in Windows powershell  
+`docker-machine create -d virtualbox --virtualbox-storage-size "200000"`  
+The above makes 200GB virtual disk.  My understanding is that it will grow in the size as needed, until it hits this quota.  You may have to first `docker-machine ls` to see if you have default already, and `docker-machine rm default`. 
+
+Unfortunately, i even don't bother keeping what's in pre-existing docker-machine.  My experience is sometime just wipe old one and create new machine is shaky (sometime stops in the middle and i don't understand why it fails one time and success in other time).   I agree that it takes time to data in/out of database, but i'd guess it is more hustle to salvage this virutal drive.  It's is better to (1) keep the original data safe (2) use pg_dump to make backup of database from time time and restore from it after each catastrophe.
+
+Good luck...
+
 ## Docker Desktop on Windows
 
 Will go through the exercise with my newer laptop
+
+I had high hope for this new implementation, since it is seems to use Windows' disk space more seamlessly from docker container.  I seems to have success creating docker database with bind mounted Windows disk space.  But as of late 2018, there seems to be many blog posts that this new implementation is not as reliable as docker toolbox.  In fact I tried today (2019-01-02) but somehow Docker itself fails to start up with "Hyper-V encountered an error trying to access an object on computer 'XXXXX' because the object was not found. The object might have been deleted. Verify that the Virtual Machine Management service on the computer is running."[this docker/for-win issue](https://github.com/docker/for-win/issues/2110).  It may be related that I needed to reset password, but i had many attempts of wipe everything out and reinstall Docker from scratch and still cannot let it to work.   So I am a bit pessimistic on this application.
 
 ## Docker on Linux
 
