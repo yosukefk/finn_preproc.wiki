@@ -5,7 +5,7 @@ You may want/need to know where the data located.
 Finn preprocessor uses three different way to store data around a docker container.  They are explained in full in Docker's [documentation for storage](https://docs.docker.com/storage/).  Brief description below for the ones we are using 
 
 1. Container's writable "layer"  
-`docker run` creates a container from image, and you do analysis in there.  But what you do in container, e.g., imported data into storage, will disappear when you delete the container.  So this is not very good place to store PostGIS database.
+`docker run` creates a container from image, and you do analysis in there.  But what you do in container, e.g., imported data into storage, will disappear when you delete the container.  This probably is not a very good place to store PostGIS database.
 
 2. "Bind mount"
 Bind mounted storage allows docker container to access part of host machines file system.  Finn preprocessor uses this mechanism to provide code:  We are using option `-v $(pwd):/home/finn`, so that from the container, what you have in local filesystem is readable/writable.  Finn preprocessor reads/executes python script etc stored there, read the data from there, and write intermediate/final output to there.
@@ -56,9 +56,19 @@ Good luck...
 
 ## Docker Desktop on Windows
 
-Will go through the exercise with my newer laptop
-
 I had high hope for this new implementation, since it is seems to use Windows' disk space more seamlessly from docker container.  I seems to have success creating docker database with bind mounted Windows disk space.  But as of late 2018, there seems to be many blog posts that this new implementation is not as reliable as docker toolbox.  In fact I tried today (2019-01-02) but somehow Docker itself fails to start up with "Hyper-V encountered an error trying to access an object on computer 'XXXXX' because the object was not found. The object might have been deleted. Verify that the Virtual Machine Management service on the computer is running."[this docker/for-win issue](https://github.com/docker/for-win/issues/2110).  It may be related that I needed to reset password, but i had many attempts of wipe everything out and reinstall Docker from scratch and still cannot let it to work.   So I am a bit pessimistic on this application.
+
+At the end, it probably was problem of docker side for my case.  I *think* it remembers the older Windows domain password.  I clicked "Restore default setting" for the Storage tab, and it asked me password for the machine and it got back to normal.  There are many pit holes in different places and the error message is not descriptive at all.  So it was hard for me to figure out what went wrong.  Anyways,
+
+### bind mount
+
+By default C: drive is accessible from Docker.  But I may have to go to Docker's "Setting", "Shared Drive" and turn off and on manually.  It will ask you Windows domain password.  
+
+And the bind mounting works for PostgreSQL database repository as well, unlike with Docker Toolbox for Windows.  So unless there is strong reason to use anything else, it is recommended.  It would be something like `-v /c/Users/yosuke/docker/pg_data:/var/lib/postgresql -v /c/User/yosuke/finn_preproc:/home/finn`.  Part before the colon, you match with where you want the data/code go.
+
+### Hyper-V
+
+With Docker Desktop uses Microsoft Hyper-V as backend.  Windows has "Hyper-V Manager", and that would let you customize the virtual machine where the storage for the virtual machine is, how many cpus.  I am running with default.
 
 ## Docker on Linux
 
