@@ -44,7 +44,7 @@ I haven't done systematic test, but it is very likely that both of bind mounts a
 MACHINE_STORAGE_PATH    D:\Data\.docker
 DOCKER_CERT_PATH        D:\Data\.docker\machine\machines\default
 </pre>
-You use Windows control panel, system advanced setting something like that...
+You use Windows control panel, system advanced setting something like that...  Top one is new variable, and second one was pre-existing variable that i needed to edit.
 
 2. Create new default machine, in Windows powershell  
 `docker-machine create -d virtualbox --virtualbox-storage-size "200000"`  
