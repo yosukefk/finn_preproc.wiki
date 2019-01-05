@@ -64,11 +64,19 @@ At the end, it probably was problem of docker side for my case.  I *think* it re
 
 By default C: drive is accessible from Docker.  But I may have to go to Docker's "Setting", "Shared Drive" and turn off and on manually.  It will ask you Windows domain password.  
 
-And the bind mounting works for PostgreSQL database repository as well, unlike with Docker Toolbox for Windows.  So unless there is strong reason to use anything else, it is recommended.  It would be something like `-v /c/Users/yosuke/docker/pg_data:/var/lib/postgresql -v /c/User/yosuke/finn_preproc:/home/finn`.  Part before the colon, you match with where you want the data/code go.
+As was for Docker Toolbox, the bind mounted disk cannot used by PostGIS.
+
+### named volume
+
+I am now using named volume for database. Without doing too much customization, it looks like virtual hard drive is created using  "C:\Users\Public\Documents\Hyper-V\Virtual Hard Disks\MobyLinuxVM.vhdx", with 59.6GB upper bound.  So probably this need to be customized to have larger storage.
+
+
 
 ### Hyper-V
 
-With Docker Desktop uses Microsoft Hyper-V as backend.  Windows has "Hyper-V Manager", and that would let you customize the virtual machine where the storage for the virtual machine is, how many cpus.  I am running with default.
+With Docker Desktop uses Microsoft Hyper-V as backend.  Windows has "Hyper-V Manager", and that would let you customize the virtual machine where the storage for the virtual machine is, how many cpus.  I am running with default.  Will figure out how to make the storage bigger etc.
+
+Alternative approach would be to use PostGIS's feature to keep raster data outside of database.  In that way, i can keep many tif files on Windows HDD, bind mounted to docker, then PostGIS in docker is going to use them as needed.  Size of database won't be that large, just the polygons for the fire.  This approach applies to Docker Toolbox too.
 
 ## Docker on Linux
 
