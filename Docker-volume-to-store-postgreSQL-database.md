@@ -78,6 +78,10 @@ With Docker Desktop uses Microsoft Hyper-V as backend.  Windows has "Hyper-V Man
 
 Alternative approach would be to use PostGIS's feature to keep raster data outside of database.  In that way, i can keep many tif files on Windows HDD, bind mounted to docker, then PostGIS in docker is going to use them as needed.  Size of database won't be that large, just the polygons for the fire.  This approach applies to Docker Toolbox too.
 
+## Docker on Mac
+
+It may have similar issue as Windows version.  Kartoza/postgis has this [issue 31 Directory sharing](https://github.com/kartoza/docker-postgis/issues/31) using Mac.
+
 ## Docker on Linux
 
 Will look for an appropriate machine to test Linux.
