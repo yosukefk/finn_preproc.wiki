@@ -62,3 +62,6 @@ To visualize content of PostGIS, it is highly recommended to install QGIS on hos
 
 ArcMap may be work with PostGIS database, but I haven't figure out how, and it is probably harder than QGIS which works almost out of box.
 
+# docker random tips
+
+When you forgot what a container was doing, use `docker inspect <container_name>` or `docker container inspect <container_name>`.  You can find what volume used, what environment set etc.
