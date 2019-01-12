@@ -48,6 +48,8 @@ But this is where things look unresponsive but something going on in the behind.
 
 If you start `Docker Quickstart Terminal` when virtual machine is at this state, you will be greeted with regular docker message with a whale.
 
+:information_source: By the way, this Linux terminal is what Docker sees as a host.  It is a middle man between Windows10 and Docker.  Often times some description of docker's functions and behaviors refers to host machine.  In Docker Toolbox for Windows, this Oracle VM's virtual box serves as the host machine.  For example if you create named Volume with `docker volume create`, they are made within this virtual machine.
+
 ### Stop Docker
 
 You may run `docker-machine stop` to stop the Docker daemon.  You may want to stop the containers before do this.  These are clean way to shut things down.
