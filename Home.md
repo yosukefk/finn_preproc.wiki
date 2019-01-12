@@ -48,20 +48,30 @@ If you need to have command prompt (for debugging etc) and one line !cmd from ju
 
 `docker -it -e DEBIAN_FRONTEND=dialog finn /bin/bash`
 
-DEBIAN_FRONTEND=dialog allows you to make the shell to respond to control character as expected (e.g. ctrl-Z to suspend)
+This runs a command `/bin/bash` with the Docker container finn.  So it is like shooting off another terminal from the same machine that gives you Jupyter Notebook interface for normal use of FINN preprocessor.  You can go behind it and see what's going on, provided that you are familiar with Linux.  `DEBIAN_FRONTEND=dialog` allows you to make the shell to respond to control character as expected (e.g. ctrl-Z to suspend)
 
 ### psql
 
 you could install postgreSQL in host computer, and run psql with appropriate host (either localhost, or docker assigned machine ip) and port (5432).  username is docker, password is docker.  database is finn.
 
-Alternatively, start bash and then use psql in the docker container.  `psql -U docker -W -d finn -h localhost -p 5432` 
+Alternatively, start bash terminal from the docker container (see the item above) and then use psql in there.  `psql -U docker -W -d finn -h localhost -p 5432` is the command to get psql terminal.  You may have to `su postgresql` first, because your default login to bash is `root`.
 
 ### QGIS (or ArcMap)
 
 To visualize content of PostGIS, it is highly recommended to install QGIS on host computer.  You can get it from [QGIS website](https://qgis.org/).  I found [Alex Urquhart's blog](https://alexurquhart.com/post/set-up-postgis-with-docker/) very easy to follow.  There is also [README from kartoza/postgis](https://hub.docker.com/r/kartoza/postgis/), on which the finn preprocessor docker is developed.
 
-ArcMap may be work with PostGIS database, but I haven't figure out how, and it is probably harder than QGIS which works almost out of box.
+ArcMap may work with PostGIS database, but I haven't tried seriously.  It is probably harder than QGIS which works almost out of box.
 
 # docker random tips
 
+* What is a container made of?  
 When you forgot what a container was doing, use `docker inspect <container_name>` or `docker container inspect <container_name>`.  You can find what volume used, what environment set etc.
+
+* Docker doesn't start!!  
+There can be a couple of reasons.
+  * First, the docker in general starts slow.  Wait long enough, may be 10 min., before you try fix problem.
+  * If you have changed password for your machine, it may be that docker remember the password you used earlier and Docker still remembers.  In Docker Desktop there is factory reset kind of button.  Try pressing the button.  (I am not sure if it is going to wipe the containers/volumes.  I will test)
+  * Docker Toolbox for Windows runs on top of Oracle VM.  If VM's storage got full (it is preset), VM won't start and Docker cannot.  I will look for way to work around also a way to prevent.
+
+* Do I really need docker?  
+Docker makes easier to set up environment (postgreSQL with right option and plugins, python with necessary libraries etc).  So it's great if it's working.  But it does add extra layer to worry about.  We have run code without Docker on Linux and on Windows.  So getting PostgreSQL for the OS you are using, plus Anaconda python with necessary library may let the code to work (I will test at some point, and get rid of system specific commands)
