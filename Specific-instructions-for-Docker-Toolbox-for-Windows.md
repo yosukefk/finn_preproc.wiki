@@ -1,4 +1,13 @@
-## Docker Toolbox for Windows
+# Docker Toolbox for Windows
+
+## Installation
+
+### Configure Oracle VM
+
+**TODO** I will put specific information of setting virtual storage size, change the size (hopefully i can), number of CPUs here.  This information is relevant only when you use Docker Toolbox for Windows.
+
+
+## Daily Use
 
 ### Start Docker
 
@@ -55,10 +64,4 @@ If you start `Docker Quickstart Terminal` when virtual machine is at this state,
 You may run `docker-machine stop` to stop the Docker daemon.  You may want to stop the containers before do this.  These are clean way to shut things down.
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/demo8.png" width=640px>
-
-### Configure Oracle VM
-
-**TODO** I will put specific information of setting virtual storage size, change the size (hopefully i can), number of CPUs here.  This information is relevant only when you use Docker Toolbox for Windows.
-
-
 
