@@ -1,6 +1,84 @@
-## Docker Desktop for Windows
+# Docker Desktop for Windows
 
-## Start/stop troubles
+## Installation, Step by step instruction
+
+### 1. Install Docker CE
+
+It is recommended to login as an Administrator to install Docker.
+
+Accepting default setting in installer is all you needed.  Eventually you will see following dialog:
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT2.png" width="640">
+
+Docker will starts by itself after installation.  You will be prompted with following message.  Reply OK.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/First start as admin.png"  width="640">
+
+Machine reboots, and docker auto-starts.  You will see following message:
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/after reboot.png"  width="320">
+
+### 2. Add yourself to `docker-users` group
+
+You may need to add yourself as an user group `docker-user`.  If you don't you will met with following error when you try to use Docker as regular user:
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT3.png">
+
+To fix this problem, you have to log in as Administrator, and start `Computer Management` tool.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/add user1.png"  width="320">
+
+Navigate to `Computer Management (Local)`, `System Tools`, `Local Users and Groups`, `Groups`, `docker-users`
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/add user4.png"  width="640">
+
+Right click and open `Properties`.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/add user5.png"  width="320">
+
+It allows you to add your regular account.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/add user6.png"  width="320">
+
+Now you should able to run FINN as yourself (regular user)
+
+### 3. Customize Docker Settings
+
+Need to modify too settings of Docker Desktop for Windows.  You access the Docker settings from Docker tray icon, on your bottom right of screen:
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT4.png"   width="320">
+
+You will see dialog like this:
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT5.png"   width="640">
+
+First, we have to allow access C: drive, or whatever drive you downloaded FINN code, and run the code.  Click on `Shared Drive` on the right, to see page like below.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT6.png"   width="640">
+
+Share the drive where you run FINN.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT7.png"   width="640">
+
+Next, you need to make the Make Max storage larger (default 64GB, something like 200GB?)  ==> check if i can do this later....!!
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT8.png"   width="640">
+
+
+### 4. docker build
+
+### 5. docker run
+
+I met with this error one time:
+
+C:\Program Files\Docker\Docker\Resources\bin\docker.exe: Error response from daemon: driver failed programming external connectivity on endpoint finn (ca220ae216b0d280958d41c2bba68ae8c8122584beb72753217de93e81fe15c1): Error starting userland proxy: mkdir /port/tcp:0.0.0.0:8888:tcp:172.17.0.2:8888: input/output error.
+
+Don't dispair, there is a [fix](https://github.com/docker/for-win/issues/2722).
+
+
+## Miscellaneous issues.
+
+### Start/stop troubles
 
 **TODO** it can screw up when i change password for the machine.  Anything else worthy of mentioning here?
 
