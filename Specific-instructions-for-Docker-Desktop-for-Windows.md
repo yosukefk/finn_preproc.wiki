@@ -60,7 +60,7 @@ Share the drive where you run FINN.
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT7.png"   width="640">
 
-Next, you need to make the Make Max storage larger (default 64GB, something like 200GB?)  ==> check if i can do this later....!!
+Next, you may want to make the Make Max storage larger.  The default 64GB.  This certainly fits the small testOTS_092018 case.  It may fits annual, global run for one year (need to check).  Also, this can be expanded without loosing your work after you starting running FINN (I confirmed this).
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT8.png"   width="640">
 
