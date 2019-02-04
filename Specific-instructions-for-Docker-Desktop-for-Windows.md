@@ -64,16 +64,42 @@ Next, you may want to make the Make Max storage larger.  The default 64GB.  This
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT8.png"   width="640">
 
+Now docker is set.
 
 ### 4. docker build
 
+Docker "image" needs to be built.  For Docker Desktop, `Powershell` is recommended.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/ps1.png"   width="320">  <br />
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/ps2.png"   width="640">
+
+Acquire this repository with `git clone`.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/ps3.png"   width="640">
+
+Then with `docker built` command, docker "image" is created.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/ps4.png"   width="640">  <br />
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/ps5.png"   width="640">
+
+Image is built now.  You can confirm by `docker image ls`
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/ps7.png"   width="640">
+
 ### 5. docker run
+
+First create "named volume"
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/ps6.png"   width="640">
+
+
+**[TODO]**  continue adding more screenshots
 
 I met with this error one time:
 
 C:\Program Files\Docker\Docker\Resources\bin\docker.exe: Error response from daemon: driver failed programming external connectivity on endpoint finn (ca220ae216b0d280958d41c2bba68ae8c8122584beb72753217de93e81fe15c1): Error starting userland proxy: mkdir /port/tcp:0.0.0.0:8888:tcp:172.17.0.2:8888: input/output error.
 
 Don't dispair, there is a [fix](https://github.com/docker/for-win/issues/2722).
+
 
 
 ## Miscellaneous issues.
