@@ -94,15 +94,22 @@ First create "named volume"
 
 **[TODO]**  continue adding more screenshots
 
+
+### 6. docker exec
+
+### 7. Jupytor Notebook
+
+### 8. docker stop/start
+
+## Miscellaneous issues.
+
+### docker run
+
 I met with this error one time:
 
 C:\Program Files\Docker\Docker\Resources\bin\docker.exe: Error response from daemon: driver failed programming external connectivity on endpoint finn (ca220ae216b0d280958d41c2bba68ae8c8122584beb72753217de93e81fe15c1): Error starting userland proxy: mkdir /port/tcp:0.0.0.0:8888:tcp:172.17.0.2:8888: input/output error.
 
-Don't dispair, there is a [fix](https://github.com/docker/for-win/issues/2722).
-
-
-
-## Miscellaneous issues.
+Don't despair, there is a [fix](https://github.com/docker/for-win/issues/2722).
 
 ### Start/stop troubles
 
