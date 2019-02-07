@@ -55,3 +55,7 @@ Plan for remedy
 3. rerun the import
 
 =>
+Resuls
+1. got the same results, no matplotlib plot
+2. 
+3. 
