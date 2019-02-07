@@ -34,7 +34,15 @@ Shapefile type: Polygon
 Postgis type: MULTIPOLYGON[2]
 </pre>
 
-Doesn't make matplotlib plot, and the rest of task didnt run.
+
+next command to use matplot lib had following error, no plots made
+<pre>
+Got this error: SSL SYSCALL error: EOF detected
+
+Didn't work, use QGIS!
+</pre>
+
+the rest of task didnt run.
 
 Thought that disk may have got full, but there are plenty of space.
 
