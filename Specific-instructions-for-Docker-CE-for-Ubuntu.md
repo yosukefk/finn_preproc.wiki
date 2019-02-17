@@ -37,5 +37,5 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key CAEB3DC3BDF7FB45
 
 ```
 sudo apt-get update
-sudo apt-get install qgis-server python-qgis  
+sudo apt-get install qgis python-qgis qgis-plugin-grass
 ```
