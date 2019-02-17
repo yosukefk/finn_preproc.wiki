@@ -115,10 +115,17 @@ Don't despair, there is a [fix](https://github.com/docker/for-win/issues/2722).
 
 **TODO** it can screw up when i change password for the machine.  Anything else worthy of mentioning here?
 
-### Configure Hyper-V
+### Hack Hyper-V
 
-**TODO** Instruction for increaing storage, expanding it (if possible), specifying # of CPUSs here 
+Configuring Hyper-V can be done indircectly from docker desktop configuration, as explained in Section 3.
 
-This page explains how to get into the virtual linux machine  
+In case you need to dig into the Linux virtual machine, this page explains how:  
+
 https://www.bretfisher.com/getting-a-shell-in-the-docker-for-windows-vm/  
 https://github.com/justincormack/nsenter1  
+
+Specifically, 
+
+```
+docker run -it --rm --privileged --pid=host justincormack/nsenter1
+```
