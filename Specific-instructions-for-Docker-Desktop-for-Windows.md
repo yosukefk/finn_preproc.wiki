@@ -118,3 +118,7 @@ Don't despair, there is a [fix](https://github.com/docker/for-win/issues/2722).
 ### Configure Hyper-V
 
 **TODO** Instruction for increaing storage, expanding it (if possible), specifying # of CPUSs here 
+
+This page explains how to get into the virtual linux machine  
+https://www.bretfisher.com/getting-a-shell-in-the-docker-for-windows-vm/  
+https://github.com/justincormack/nsenter1  
