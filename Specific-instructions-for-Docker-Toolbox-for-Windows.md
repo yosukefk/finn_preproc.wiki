@@ -24,7 +24,12 @@ While "waiting for ip" message is shown above, things are going on in "Oracle VM
 
 ### 2. Configure Oracle VM Virtual Machine
 
-You have to modify two things in virtual machine.  Docker Toolbox used "Oracle VM" as underlying virtual machine.  Click on "Oracle VM" icon as seen below, or use Windows search bar to start it.
+You have to modify two things in virtual machine.  Easiest way for this is to use `docker-machine` command line program.  You start Windows `Powershell`.
+
+
+
+
+Docker Toolbox used "Oracle VM" as underlying virtual machine.  Click on "Oracle VM" icon as seen below, or use Windows search bar to start it.
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm0.png" width="640">
 
