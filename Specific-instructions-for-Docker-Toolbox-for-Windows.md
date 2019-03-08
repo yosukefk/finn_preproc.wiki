@@ -54,7 +54,7 @@ Now you create new virtual machine "default" with larger virtual storage size sp
 
 FINN relies on share folder feature of docker.  Files you have in your local disk can be access from finn preprocessor in docker.  By default docker toolbox for windows sets "C:\Users" as share folder.  If you intend to download/use finn preprocessor codes/files somewhere and "C:\Users" no extra option is needed.  
 
-If you want to use other folder's you need to specify the folder.   For example if you want to use somewhere under "D:\Data2" on your machine, you use `--virtualbox-share-folder="\\?\D:\Data2:\d\Data2\"`.  Make sure that you match the formatting (use of slash, etc) matches as example:  You first have "\\?\", then the Windows folder "D:\Data2", followed by a colon ":", then again the folder name but start with \, drive letter in lower case, omitt : from path, append with "\".
+If you want to use other folder's you need to specify the folder.   For example if you want to use somewhere under "D:\Data2" on your machine, you use `--virtualbox-share-folder="\\?\D:\Data2:/d/Data2"`.  Make sure that you match the formatting (use of slash, etc) matches as example:  You first have "\\?\", then the Windows folder "D:\Data2", followed by a colon ":", then again the folder name but start with /, drive letter in lower case, omit : from path, replace "\" with "/".
 
 Your command for docker-machine will be like below.
  `docker-machine create -d virtualbox --virtualbox-disk-size="200000" --virtualbox-share-folder="\\?\D:\Data2:\d\Data2\"   default`
