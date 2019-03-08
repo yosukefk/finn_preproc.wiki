@@ -29,27 +29,28 @@ You have to modify two things in virtual machine.  Easiest way for this is to us
 <img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/ps1.png" width="320"> <br />
 <img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/ps2.png" width="640">
 
-Docker creates a virtual machine named "default" by default.  You may already have such machine.  The default machine has only 20GB of storage allocated, which may be too small for application you are going perform.  So we will delete this machine first.  To do that, you have to **close the Docker Quickstart Terminal if it's open**  (or be prepared to log out and log back in to machine).
+Docker creates a virtual machine named "default" by default.  You may already have such machine.  The default machine has only 20GB of storage allocated, which may be too small for application you are going perform.  You can check if such machine exists, with `docker-machine ls`
 
-Docker Toolbox used "Oracle VM" as underlying virtual machine.  Click on "Oracle VM" icon as seen below, or use Windows search bar to start it.
+<img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/dm1.png" width="640">
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm0.png" width="640">
 
-You should see windows like below:
+If the machine exists, we will delete this machine first.  To do that, you have to **close the Docker Quickstart Terminal if it's open**  (or be prepared to log out and log back in to machine).  Now you issue command `docker-machine rm default`.  This will get rid of the default machine.
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm1.png" width="640">
+<img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/dm3.png" width="640">
 
-The "default" icon in left side panel is the virtual machine created by docker.  Right click and choose "Settings..."
+With this command you should see empty line with `docker ls`
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm2.png" width="640">
+ℹ️ you can, and may want to use different machine for different finn run, but for simplicity we assume you want to use only one machine.
 
 #### 2.1 Storage
 
-Finn tool uses PostGIS database to process data, and this database is stored inside the Linux virtual machine that Docker manages.  In the case of Docker Toolbox, this virtual machine is hostied by Oracle VM Virtual machine.  This virtual machine has an disk image to store data.  The default size is 20 GB.  It is too small for global application.   It is highly recommended to specify larger storage size before starting any work.  Theoretically you should be able to expand this storage size later, but it is a lot more husstle to actually do that (not just increase the size of storage, you have to keep the data intact.  Also you have to modify Linux configuration to use larger size).
+Now you create new virtual machine "default" with larger virtual storage size specified.  To do that, use command `docker-machine create --virtualbox-disk-size="200000" default`.  This takes five minutes or so, particularly slow when "waiting for an IP..." message are shown.  Eventually you will see the message below.
 
-
+<img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/dm4.png" width="640">
 
 #### 2.2 Shared Folders
+
+**[TODO]** recommend either to use oracle vm's gui, or docker-machine command line `--virtualbox-shared-folder`
 
 ## Daily Use
 
