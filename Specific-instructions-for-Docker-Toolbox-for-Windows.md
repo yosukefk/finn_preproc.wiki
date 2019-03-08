@@ -6,19 +6,19 @@
 
 Make sure that you select "Git for Windows" to be installed as well, unless you have other plan for downloading finn code.
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox2.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/toolbox2.png" width="640">
 
 After installation, you click on "Docker Quickstart Terminal" icon from Start menu (or use Windows Search tool to find the Quick start terminal.
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox3.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/toolbox3.png" width="640">
 
 It will bring up a terminal, and starts initial setting up.
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox4.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/toolbox4.png" width="640">
 
 At the end the terminal should refresh to image like below.  This process takes probably like 5 min.  
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox5.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/toolbox5.png" width="640">
 
 While "waiting for ip" message is shown above, things are going on in "Oracle VM" starting up.  I noticed that Docker Toolbox occasionally fail to get notification from Oracle VM that things are ready, and it waits forever.  So if you wait 10 min and doesn't seems like anything is happening (or get some error message seen below), you close the Docker Quickstart terminal and open again.  OFten time you see the whale print in terminal.
 
@@ -26,15 +26,15 @@ While "waiting for ip" message is shown above, things are going on in "Oracle VM
 
 You have to modify two things in virtual machine.  Docker Toolbox used "Oracle VM" as underlying virtual machine.  Click on "Oracle VM" icon as seen below, or use Windows search bar to start it.
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/vm0.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm0.png" width="640">
 
 You should see windows like below:
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/vm1.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm1.png" width="640">
 
 The "default" icon in left side panel is the virtual machine created by docker.  Right click and choose "Settings..."
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/vm2.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm2.png" width="640">
 
 #### 2.1 Storage
 
