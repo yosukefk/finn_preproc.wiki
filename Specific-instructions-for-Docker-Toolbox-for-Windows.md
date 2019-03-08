@@ -2,10 +2,47 @@
 
 ## Installation
 
-### Configure Oracle VM
+### 1. Install Docker Toolbox
 
-**TODO** I will put specific information of setting virtual storage size, change the size (hopefully i can), number of CPUs here.  This information is relevant only when you use Docker Toolbox for Windows.
+Make sure that you select "Git for Windows" to be installed as well, unless you have other plan for downloading finn code.
 
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox2.png" width="640">
+
+After installation, you click on "Docker Quickstart Terminal" icon from Start menu (or use Windows Search tool to find the Quick start terminal.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox3.png" width="640">
+
+It will bring up a terminal, and starts initial setting up.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox4.png" width="640">
+
+At the end the terminal should refresh to image like below.  This process takes probably like 5 min.  
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/toolbox5.png" width="640">
+
+While "waiting for ip" message is shown above, things are going on in "Oracle VM" starting up.  I noticed that Docker Toolbox occasionally fail to get notification from Oracle VM that things are ready, and it waits forever.  So if you wait 10 min and doesn't seems like anything is happening (or get some error message seen below), you close the Docker Quickstart terminal and open again.  OFten time you see the whale print in terminal.
+
+### 2. Configure Oracle VM Virtual Machine
+
+You have to modify two things in virtual machine.  Docker Toolbox used "Oracle VM" as underlying virtual machine.  Click on "Oracle VM" icon as seen below, or use Windows search bar to start it.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/vm0.png" width="640">
+
+You should see windows like below:
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/vm1.png" width="640">
+
+The "default" icon in left side panel is the virtual machine created by docker.  Right click and choose "Settings..."
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/vm2.png" width="640">
+
+#### 2.1 Storage
+
+Finn tool uses PostGIS database to process data, and this database is stored inside the Linux virtual machine that Docker manages.  In the case of Docker Toolbox, this virtual machine is hostied by Oracle VM Virtual machine.  This virtual machine has an disk image to store data.  The default size is 20 GB.  It is too small for global application.   It is highly recommended to specify larger storage size before starting any work.  Theoretically you should be able to expand this storage size later, but it is a lot more husstle to actually do that (not just increase the size of storage, you have to keep the data intact.  Also you have to modify Linux configuration to use larger size).
+
+
+
+#### 2.2 Shared Folders
 
 ## Daily Use
 
