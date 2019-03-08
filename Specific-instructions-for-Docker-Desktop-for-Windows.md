@@ -44,13 +44,15 @@ Now you should able to run FINN as yourself (regular user)
 
 ### 3. Customize Docker Settings
 
-Need to modify too settings of Docker Desktop for Windows.  You access the Docker settings from Docker tray icon, on your bottom right of screen:
+Need to modify two settings of Docker Desktop for Windows.  You access the Docker settings from Docker tray icon, on your bottom right of screen:
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT4.png"   width="320">
 
 You will see dialog like this:
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT5.png"   width="640">
+
+#### 3.1 Shared Drive
 
 First, we have to allow access C: drive, or whatever drive you downloaded FINN code, and run the code.  Click on `Shared Drive` on the right, to see page like below.
 
@@ -59,6 +61,8 @@ First, we have to allow access C: drive, or whatever drive you downloaded FINN c
 Share the drive where you run FINN.   If you are using drive other than C: to download finn and plan to use that drive for your work, enable the drive you chose.
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT7.png"   width="640">
+
+#### 3.2 Storage Size (of virtual machine)
 
 Next, you may want to make the Make Max storage larger.  The default 64GB.  This certainly fits the small testOTS_092018 case.  It may fits annual, global run for one year (need to check).  Also, this can be expanded without loosing your work after you starting running FINN (I confirmed this).
 
