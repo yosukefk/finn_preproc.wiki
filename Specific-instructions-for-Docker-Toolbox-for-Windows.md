@@ -42,6 +42,9 @@ With this command you should see empty line with `docker ls`
 
 ℹ️ you can, and may want to use different machine for different finn run, but for simplicity we assume you want to use only one machine.
 
+ℹ️ This URL for detail of oracle VM use for docker.  https://docs.docker.com/machine/drivers/virtualbox/
+
+
 #### 2.1 Storage
 
 Now you create new virtual machine "default" with larger virtual storage size specified.  To do that, use command `docker-machine create --virtualbox-disk-size="200000" default`.  This takes five minutes or so, particularly slow when "waiting for an IP..." message are shown.  Eventually you will see the message below.
