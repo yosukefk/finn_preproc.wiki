@@ -56,11 +56,13 @@ First, we have to allow access C: drive, or whatever drive you downloaded FINN c
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT6.png"   width="640">
 
-Share the drive where you run FINN.
+Share the drive where you run FINN.   If you are using drive other than C: to download finn and plan to use that drive for your work, enable the drive you chose.
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT7.png"   width="640">
 
 Next, you may want to make the Make Max storage larger.  The default 64GB.  This certainly fits the small testOTS_092018 case.  It may fits annual, global run for one year (need to check).  Also, this can be expanded without loosing your work after you starting running FINN (I confirmed this).
+
+The storage we configure here is where the virtual machine is stored, which holds the PostGIS database, independent of where you download finn tool and other data you will generate.  Default location of the "storage" is in C: drive.  But if you want to use other drive, you may want to change "Disk image location" as well.  Access permission could be an issue, and I haven't tested changing this setting though.  We tested the code without changing this, keeping it under "C:\\Users\\Public" directory.
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT8.png"   width="640">
 
