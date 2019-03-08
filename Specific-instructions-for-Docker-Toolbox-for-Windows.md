@@ -57,7 +57,7 @@ FINN relies on share folder feature of docker.  Files you have in your local dis
 If you want to use other folder's you need to specify the folder.   For example if you want to use somewhere under "D:\Data2" on your machine, you use `--virtualbox-share-folder="\\?\D:\Data2:/d/Data2"`.  Make sure that you match the formatting (use of slash, etc) matches as example:  You first have "\\?\", then the Windows folder "D:\Data2", followed by a colon ":", then again the folder name but start with /, drive letter in lower case, omit : from path, replace "\" with "/".
 
 Your command for docker-machine will be like below.
- `docker-machine create -d virtualbox --virtualbox-disk-size="200000" --virtualbox-share-folder="\\?\D:\Data2:\d\Data2\"   default`
+ `docker-machine create -d virtualbox --virtualbox-disk-size="200000" --virtualbox-share-folder="\\?\D:\Data2:/d/Data2"   default`
 
 <img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/dm4.png" width="640">
 
