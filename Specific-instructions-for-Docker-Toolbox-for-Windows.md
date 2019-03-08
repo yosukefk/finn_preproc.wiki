@@ -10,7 +10,7 @@ Make sure that you select "Git for Windows" to be installed as well, unless you 
 
 After installation, you click on "Docker Quickstart Terminal" icon from Start menu (or use Windows Search tool to find the Quick start terminal.
 
-<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/toolbox3.png" width="640">
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/toolbox3.png" >
 
 It will bring up a terminal, and starts initial setting up.
 
