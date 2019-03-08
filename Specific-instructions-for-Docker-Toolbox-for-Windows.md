@@ -26,8 +26,10 @@ While "waiting for ip" message is shown above, things are going on in "Oracle VM
 
 You have to modify two things in virtual machine.  Easiest way for this is to use `docker-machine` command line program.  You start Windows `Powershell`.
 
-<img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/ps1.png"> <br />
+<img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/ps1.png" width="320"> <br />
 <img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/ps2.png" width="640">
+
+Docker creates a virtual machine named "default" by default.  You may already have such machine.  The default machine has only 20GB of storage allocated, which may be too small for application you are going perform.  So we will delete this machine first.  To do that, you have to **close the Docker Quickstart Terminal if it's open**  (or be prepared to log out and log back in to machine).
 
 Docker Toolbox used "Oracle VM" as underlying virtual machine.  Click on "Oracle VM" icon as seen below, or use Windows search bar to start it.
 
