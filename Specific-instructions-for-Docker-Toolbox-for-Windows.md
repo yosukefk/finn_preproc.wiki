@@ -47,15 +47,31 @@ With this command you should see empty line with `docker ls`
 
 #### 2.1 Storage
 
-Now you create new virtual machine "default" with larger virtual storage size specified.  To do that, use command `docker-machine create --virtualbox-disk-size="200000" default`.  This takes five minutes or so, particularly slow when "waiting for an IP..." message are shown.  Eventually you will see the message below.
+Now you create new virtual machine "default" with larger virtual storage size specified.  To do that, use command `docker-machine create --virtualbox-disk-size="200000" default`.  This will reseves 200GB of storage size as virtual disk.  Before running this command, read next section first.
 
-<img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/dm4.png" width="640">
 
 #### 2.2 Shared Folders
 
-**[TODO]** recommend either to use oracle vm's gui, or docker-machine command line `--virtualbox-shared-folder`
+FINN relies on share folder feature of docker.  Files you have in your local disk can be access from finn preprocessor in docker.  By default docker toolbox for windows sets "C:\Users" as share folder.  If you intend to download/use finn preprocessor codes/files somewhere and "C:\Users" no extra option is needed.  
+
+If you want to use other folder's you need to specify the folder.   For example if you want to use somewhere under "D:\Data2" on your machine, you use `--virtualbox-share-folder="\\?\D:\Data2:\d\Data2\"`.  Make sure that you match the formatting (use of slash, etc) matches as example:  You first have "\\?\", then the Windows folder "D:\Data2", followed by a colon ":", then again the folder name but start with \, drive letter in lower case, omitt : from path, append with "\".
+
+Your command for docker-machine will be like below.
+ `docker-machine create -d virtualbox --virtualbox-disk-size="200000" --virtualbox-share-folder="\\?\D:\Data2:\d\Data2\"   default`
+
+<img src="https://raw.githubusercontent.com/yosukefk/finn_preproc/master/images/demo_desktop/dm4.png" width="640">
+
+
+This takes five minutes or so, particularly slow when "waiting for an IP..." message are shown.  Eventually you will see the message below.
+
+If you screwed up, you stop the machine `docker-machine stop default`, then remove the virtual machine `docker-machine rm default` then start over.
+
 
 ## Daily Use
+
+
+**[TODO]** Rewrite this section assuming that user mainly follows main README.md, that means uses powershell.  So i guess i should mention docker-machine start (and docker-machine stop) at the begining of day.  Also URL is different , mention `docker-machine ip`
+
 
 ### Start Docker
 
