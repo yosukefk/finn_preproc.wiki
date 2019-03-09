@@ -72,9 +72,13 @@ If you screwed up, you stop the machine `docker-machine stop default`, then remo
 ## Daily Use
 
 
-**[TODO]** Rewrite this section assuming that user mainly follows main README.md, that means uses powershell.  So i guess i should mention docker-machine start (and docker-machine stop) at the begining of day.  Also URL is different , mention `docker-machine ip`
+**[TODO]** Rewrite this section assuming that user mainly follows main README.md, that means uses powershell.
+* the fileter command for interpret the path is going to be `filter docker-path { '/' + $_.tostring().substring(0,1).tolower() + $_.tostring().substr
+ing(1) -replace '\\', '/' -replace ':', ''}` .   Ridiculously long..   Or shall I recommend using Quickterminal which has bash...?
+* I should mention docker-machine start (and docker-machine stop) at the begining of day.  
+* Also URL for the notebook is different , mention `docker-machine ip`
 
-
+<!--
 ### Start Docker
 
 You start with `Docker Quickstart Terminal`.
@@ -131,3 +135,4 @@ You may run `docker-machine stop` to stop the Docker daemon.  You may want to st
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/demo8.png" width=640px>
 
+-->
