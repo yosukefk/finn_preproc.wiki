@@ -66,6 +66,8 @@ This takes five minutes or so, particularly slow when "waiting for an IP..." mes
 
 If you screwed up, you stop the machine `docker-machine stop default`, then remove the virtual machine `docker-machine rm default` then start over.
 
+ℹ️ During the course of setting up, docker may stop functioning as expected:  For example, a virtual machine that was working earlier stopped working when different virtual machine was managed.  I found that rebooting machine is sometime needed to reset the glitch.  Stopping the docker machine, or logging out from your Windows session is sometime not enough, probably because some of process by oracle VM is ran by administrator priviledge and improper function of such process causes problem with docker.  Our experience is that once we set up virtual machine, and then docker container is build, they typically behave as expected.   That's said, it would be probably good idea to use "Docker Desktop" if possible, since Docker Toolbox is a legacy product and user community is expected to shrink in future.
+
 
 ## Daily Use
 
