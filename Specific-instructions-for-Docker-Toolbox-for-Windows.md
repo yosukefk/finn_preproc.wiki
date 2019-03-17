@@ -66,6 +66,45 @@ This takes five minutes or so, particularly slow when "waiting for an IP..." mes
 
 If you screwed up, you stop the machine `docker-machine stop default`, then remove the virtual machine `docker-machine rm default` then start over.
 
+
+#### 2.3 Memory and CPU (Optional)
+
+You may also want to change the upper bound of CPU and Memory use.  Note that this can be done very easily after you accumulated your work on finn processing, without losing them.  So you can do it later too.
+
+First you have to stop the virtual machine (and all the containers if it was running).
+
+```
+docker stop finn
+docker-machine stop default
+```
+Although customization so far was done when docker machine (virtual machine) is created, I explain how to modify existing virtual machine, and for that, GUI tool would be easier.  We use "Oracle VM Virtualbox" tool.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm0.png" width=320px>
+
+It should bring up an window like below with only one virtual machine "default" which you created.  This is the Linux virtual machine running on Windows, and Docker will run inside of this vitual machine.  The image below says "running" but in your case it should say "Power off", since you `docker-machine stop default`.  if not, do it again from `powershell`, it should stop.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm1.png" width=640px>
+
+
+
+Now start `Settings` dialog for the machine.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm3.png" width=640px>
+
+It will show dialog below.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm4.png" width=640px>
+
+
+Click on `System` from from side bar, and choose `Motherboard` tab.  Increase the allocated memory to something larger.  In my case the Windows machine has 64GB, and Oracle VM reserved only 1GB.  I made it to 32GB, and you can probably go futher (i guess the green shaded part is recommended range?)
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm9.png" width=640px>
+
+Similarly, increase the CPU allocation from `Processor` tab.  I made it from default 1CPU to 4CPU, out of total 8CPU cores that machine has.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/vm10.png" width=640px>
+
+
 ℹ️ During the course of setting up, docker may stop functioning as expected:  For example, a virtual machine that was working earlier stopped working when different virtual machine was managed.  I found that rebooting machine is sometime needed to reset the glitch.  Stopping the docker machine, or logging out from your Windows session is sometime not enough, probably because some of process by oracle VM is ran by administrator priviledge and improper function of such process causes problem with docker.  Our experience is that once we set up virtual machine, and then docker container is build, they typically behave as expected.   That's said, it would be probably good idea to use "Docker Desktop" if possible, since Docker Toolbox is a legacy product and user community is expected to shrink in future.
 
 
