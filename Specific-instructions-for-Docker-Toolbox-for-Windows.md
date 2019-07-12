@@ -117,7 +117,6 @@ ing(1) -replace '\\', '/' -replace ':', ''}` .   Ridiculously long..   Or shall 
 * I should mention docker-machine start (and docker-machine stop) at the begining of day.  
 * Also URL for the notebook is different , mention `docker-machine ip`
 
-<!--
 ### Start Docker
 
 You start with `Docker Quickstart Terminal`.
@@ -168,10 +167,17 @@ If you start `Docker Quickstart Terminal` when virtual machine is at this state,
 
 :information_source: By the way, this Linux terminal is what Docker sees as a host.  It is a middle man between Windows10 and Docker.  Often times some description of docker's functions and behaviors refers to host machine.  In Docker Toolbox for Windows, this Oracle VM's virtual box serves as the host machine.  For example if you create named Volume with `docker volume create`, they are made within this virtual machine.
 
+---
+
+Another thing I noticed is that docker often fails to start when I started QGIS first, which try to access postgis in docker.   I realized that i forgot to start docker/finn, so i try to start the docker-machine.  But it is too late, something is fighting each other on network (TLS?) and docker-machine doesnt work correctly, so finn cannot be started.   
+
+What I have to do is to log-off machine, start docker first (using `Docker Quickstart Terminal`), start finn (`docker start finn`).  Then open QGIS.  Hope that resolve the issue, if you have cold sweat realizing that docker doesn't start...
+
+In Docker Desktop (newer implementation of Docker on Windows), default is to start docker when you login.  Maybe it's is good idea to set that way with docker toolbox too, since it wouldn't take up too much resources by itself.
+
+
 ### Stop Docker
 
 You may run `docker-machine stop` to stop the Docker daemon.  You may want to stop the containers before do this.  These are clean way to shut things down.
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_toolbox/demo8.png" width=640px>
-
--->
