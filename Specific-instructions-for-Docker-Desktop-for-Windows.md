@@ -66,11 +66,19 @@ Share the drive where you run FINN.   If you are using drive other than C: to do
 
 Next, you may want to make the Make Max storage larger.  The default 64GB.  This certainly fits the small testOTS_092018 case.  It may fits annual, global run for one year (need to check).  Also, this can be expanded without loosing your work after you starting running FINN (I confirmed this).
 
-The storage we configure here is where the virtual machine is stored, which holds the PostGIS database, independent of where you download finn tool and other data you will generate.  Default location of the "storage" is in C: drive.  But if you want to use other drive, you may want to change "Disk image location" as well.  Access permission could be an issue, and I haven't tested changing this setting though.  We tested the code without changing this, keeping it under "C:\\Users\\Public" directory.
+The storage we configure here is where the virtual machine is stored, which holds the PostGIS database, independent of where you download finn tool and other data you will generate.  
 
 <img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT8.png"   width="640">
 
-Now docker is set.
+### 3.3 Storage location
+
+Default location of the "storage" is on System drive, such as "C:\\Users\\Public\\Documents\\Hyper-V\\Virtual hard disks\\DockerDesktop.vhdx".  You may want to use other drive, seprate for the drive for Windows, such as a directory "D:\\finn\\docker". 
+
+To do that, (1) make sure that no container is running (if they do use "docker stop XXX" command to stop them), (2) click the "Browse" button next to the "Disk image location" box. (3) point to the directory you want to store stuff (e.g. "C:\\finn\\docker" ).  (4) click "Apply" button at the bottom of the dialog.  Docker says that it is restarting, and in a minutes or two, docker is ready to use.
+
+### 3.4 Changes can be done later
+
+I am fairly confident that you can make changes in this Section 3, after you have started using finn preprocessor.  Your work in the database (e.g. imported raster) will be retained after the changes here.  
 
 ### 4. docker build
 
