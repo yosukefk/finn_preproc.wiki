@@ -72,9 +72,11 @@ The storage we configure here is where the virtual machine is stored, which hold
 
 ### 3.3 Storage location
 
-Default location of the "storage" is on System drive, such as "C:\\Users\\Public\\Documents\\Hyper-V\\Virtual hard disks\\DockerDesktop.vhdx".  You may want to use other drive, seprate for the drive for Windows, such as a directory "D:\\finn\\docker". 
+As you see in the screenshot above, default location of the "storage" is on System drive, such as "C:\\Users\\Public\\Documents\\Hyper-V\\Virtual hard disks\\DockerDesktop.vhdx".  You may want to use another drive, different from the drive for Windows, such as a directory "D:\\finn\\docker".  The computer itself becomes more stable if docker fill the disk.   
 
-To do that, (1) make sure that no container is running (if they do use "docker stop XXX" command to stop them), (2) click the "Browse" button next to the "Disk image location" box. (3) Small dialog pops up to choose directory.  Point to the directory you want to store stuff (e.g. "C:\\finn\\docker" ). Press "OK" (4) Back to the Advanced Setting dialog, Click "Apply" button at the bottom of the dialog.  Docker says that it is restarting, and in a minutes or two, docker is ready to use.
+To do that, (1) make sure that no container is running (if they do use "docker stop XXX" command to stop them), (2) click the "Browse" button next to the "Disk image location" box. (3) Small dialog pops up to choose directory (see screenshot below).  Point to the directory you want to store stuff (e.g. "C:\\finn\\docker" ). Press "OK" (4) Back to the Advanced Setting dialog, Click "Apply" button at the bottom of the dialog.  Docker says that it is restarting, and in a minutes or two, docker is ready to use.
+
+<img src="https://github.com/yosukefk/finn_preproc/blob/master/images/demo_desktop/dockerDT10.png">
 
 ### 3.4 Changes can be done later
 
